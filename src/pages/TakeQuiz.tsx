@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { Quiz, Question } from '../types/database';
 import LoadingSpinner from '../components/LoadingSpinner';
-import { CheckCircle, Clock, AlertCircle, User, Mail, Phone, Hash, AlertTriangle } from 'lucide-react';
+import { CheckCircle, Clock, AlertCircle, User, Mail, Phone, Hash, AlertTriangle, Building2, Calendar, BookOpen, GraduationCap } from 'lucide-react';
 
 const TakeQuiz: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -27,6 +27,10 @@ const TakeQuiz: React.FC = () => {
   const [studentEmail, setStudentEmail] = useState('');
   const [studentPhone, setStudentPhone] = useState('');
   const [studentRegisterNumber, setStudentRegisterNumber] = useState('');
+  const [studentDepartment, setStudentDepartment] = useState('');
+  const [studentYear, setStudentYear] = useState('');
+  const [studentSemester, setStudentSemester] = useState('');
+  const [studentCollege, setStudentCollege] = useState('');
 
   // Quiz answers
   const [answers, setAnswers] = useState<string[]>([]);
@@ -109,6 +113,10 @@ const TakeQuiz: React.FC = () => {
           student_email: studentEmail.trim(),
           student_phone: studentPhone.trim(),
           student_register_number: studentRegisterNumber.trim(),
+          student_department: studentDepartment.trim(),
+          student_year: studentYear.trim(),
+          student_semester: studentSemester.trim(),
+          student_college: studentCollege.trim(),
           answers,
           score: correctAnswers,
           total_questions: questions.length
@@ -244,7 +252,8 @@ const TakeQuiz: React.FC = () => {
 
   const handleInfoSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!studentName.trim() || !studentEmail.trim() || !studentPhone.trim() || !studentRegisterNumber.trim()) {
+    if (!studentName.trim() || !studentEmail.trim() || !studentPhone.trim() || !studentRegisterNumber.trim() ||
+      !studentDepartment.trim() || !studentYear.trim() || !studentSemester.trim() || !studentCollege.trim()) {
       alert('Please fill in all fields');
       return;
     }
@@ -323,6 +332,10 @@ const TakeQuiz: React.FC = () => {
           student_email: studentEmail.trim(),
           student_phone: studentPhone.trim(),
           student_register_number: studentRegisterNumber.trim(),
+          student_department: studentDepartment.trim(),
+          student_year: studentYear.trim(),
+          student_semester: studentSemester.trim(),
+          student_college: studentCollege.trim(),
           answers,
           score: correctAnswers,
           total_questions: questions.length
@@ -543,6 +556,78 @@ const TakeQuiz: React.FC = () => {
                     onChange={(e) => setStudentRegisterNumber(e.target.value)}
                     className="block w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
                     placeholder="Enter your register number"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <Building2 className="h-4 w-4 inline mr-1" />
+                    Department *
+                  </label>
+                  <input
+                    type="text"
+                    value={studentDepartment}
+                    onChange={(e) => setStudentDepartment(e.target.value)}
+                    className="block w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                    placeholder="Enter your department"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <Calendar className="h-4 w-4 inline mr-1" />
+                    Year *
+                  </label>
+                  <select
+                    value={studentYear}
+                    onChange={(e) => setStudentYear(e.target.value)}
+                    className="block w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                    required
+                  >
+                    <option value="">Select Year</option>
+                    <option value="1">1st Year</option>
+                    <option value="2">2nd Year</option>
+                    <option value="3">3rd Year</option>
+                    <option value="4">4th Year</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <BookOpen className="h-4 w-4 inline mr-1" />
+                    Semester *
+                  </label>
+                  <select
+                    value={studentSemester}
+                    onChange={(e) => setStudentSemester(e.target.value)}
+                    className="block w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                    required
+                  >
+                    <option value="">Select Semester</option>
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                    <option value="4">Semester 4</option>
+                    <option value="5">Semester 5</option>
+                    <option value="6">Semester 6</option>
+                    <option value="7">Semester 7</option>
+                    <option value="8">Semester 8</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <GraduationCap className="h-4 w-4 inline mr-1" />
+                    College *
+                  </label>
+                  <input
+                    type="text"
+                    value={studentCollege}
+                    onChange={(e) => setStudentCollege(e.target.value)}
+                    className="block w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                    placeholder="Enter your college name"
                     required
                   />
                 </div>

@@ -89,6 +89,10 @@ const QuizResults: React.FC = () => {
       'Email',
       'Phone',
       'Register Number',
+      'Department',
+      'Year',
+      'Semester',
+      'College',
       'Score',
       'Total Questions',
       'Percentage',
@@ -103,6 +107,10 @@ const QuizResults: React.FC = () => {
         response.student_email,
         response.student_phone,
         response.student_register_number,
+        response.student_department,
+        response.student_year,
+        response.student_semester,
+        response.student_college,
         response.score,
         response.total_questions,
         `${percentage}%`,
@@ -288,6 +296,14 @@ const QuizResults: React.FC = () => {
                             <div className="text-sm text-gray-500 break-words">{response.student_email}</div>
                             <div className="text-xs text-gray-400 break-words">Phone: {response.student_phone}</div>
                             <div className="text-xs text-gray-400 break-words">Reg: {response.student_register_number}</div>
+                            {response.student_year && (
+                              <div className="text-xs text-gray-400 break-words">
+                                {response.student_department ? `${response.student_department} | ` : ''}Yr {response.student_year} | Sem {response.student_semester}
+                              </div>
+                            )}
+                            {response.student_college && (
+                              <div className="text-xs text-gray-400 break-words">{response.student_college}</div>
+                            )}
                           </div>
                         </td>
                         <td className="px-3 sm:px-6 py-4 whitespace-nowrap">

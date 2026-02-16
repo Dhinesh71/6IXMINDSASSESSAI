@@ -67,6 +67,10 @@ export interface Database {
           student_email: string;
           student_phone: string;
           student_register_number: string;
+          student_department: string;
+          student_year: string;
+          student_semester: string;
+          student_college: string;
           answers: string[];
           score: number;
           total_questions: number;
@@ -79,6 +83,10 @@ export interface Database {
           student_email: string;
           student_phone: string;
           student_register_number: string;
+          student_department: string;
+          student_year: string;
+          student_semester: string;
+          student_college: string;
           answers: string[];
           score: number;
           total_questions: number;
@@ -91,6 +99,10 @@ export interface Database {
           student_email?: string;
           student_phone?: string;
           student_register_number?: string;
+          student_department?: string;
+          student_year?: string;
+          student_semester?: string;
+          student_college?: string;
           answers?: string[];
           score?: number;
           total_questions?: number;
@@ -129,6 +141,10 @@ export interface Response {
   student_email: string;
   student_phone: string;
   student_register_number: string;
+  student_department: string;
+  student_year: string;
+  student_semester: string;
+  student_college: string;
   answers: string[];
   score: number;
   total_questions: number;
