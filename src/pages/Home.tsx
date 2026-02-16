@@ -7,6 +7,7 @@ import { BookOpen, Users, BarChart3, CheckCircle } from 'lucide-react';
 const Home: React.FC = () => {
   const { user } = useAuth();
 
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
       <Navbar />
@@ -104,7 +105,7 @@ const Home: React.FC = () => {
           )}
         </div>
       </div>
-    </div>
+    </div >
   );
 };
 
